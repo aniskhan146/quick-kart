@@ -1,0 +1,22 @@
+RewriteEngine On
+
+# Prevent directory listing
+Options -Indexes
+
+# Prevent access to .htaccess
+<Files .htaccess>
+Order allow,deny
+Deny from all
+</Files>
+
+# Protect config files
+<Files ~ "\.(ini|log|sh|sql)$">
+Order allow,deny
+Deny from all
+</Files>
+
+# PHP settings
+php_value upload_max_filesize 20M
+php_value post_max_size 20M
+php_value max_execution_time 300
+php_value max_input_time 300
